@@ -1,6 +1,7 @@
 # Dots: The simple, flexible, Dotfile manager.
 
-# shellcheck disable=SC1090,SC1091,SC2148
+# shellcheck shell=sh
+# shellcheck disable=SC1090,SC1091
 
 # User configurable variables (must remain in this file)
 DOTFILES_DIR="$HOME/.dotfiles" # Cannot be `~/.dots` as we will use this for internal Dots usage
