@@ -14,7 +14,7 @@ The simple, flexible, Dotfile manager.
 
 Dots is a simple Dotfile manager that is incredibly flexible. Your workflow is different from everyone else, why conform to an opinionated set of dotfile logic?
 
-Dots was created because projects such as [Dotbot](https://github.com/anishathalye/dotbot) only install/link your dotfiles but don't help you sync them across computers and projects like [Dotman](https://github.com/Bhupesh-V/dotman) only help you sync your dotfiles but doesn't install/link them. I needed a system that could do both, thus Dots was born.
+Dots was created because projects such as [Dotbot](https://github.com/anishathalye/dotbot) only install/link your dotfiles but don't help you sync them across computers and projects like [Dotman](https://github.com/Bhupesh-V/dotman) only help you sync your dotfiles but don't install/link them. I needed a system that could do both, thus Dots was born.
 
 Dots makes no assumptions as to how or where your dotfiles should be installed. Dots allows you to specify "Dotfiles as code", allowing you to craft any configuration of dotfiles that fits your needs. Simply provide a list of commands to run such as symlinking or moving your dotfiles around and Dots will take care of the rest.
 
@@ -28,7 +28,7 @@ Dots makes no assumptions as to how or where your dotfiles should be installed. 
 **Dots Init Message on Shell Start:**
 
 ```text
-################### Dots v3.0.0 ###################
+################### Dots v3.0.1 ###################
 Shell: /bin/zsh
 Hostname: mbp-justin
 
@@ -56,7 +56,7 @@ git clone https://github.com/USERNAME/dotfiles.git "$HOME/.dotfiles"
 git -C "$HOME/.dotfiles" submodule init && git -C "$HOME/.dotfiles" submodule update
 
 # 2) Install Dots
-# Installation assumes your dotfiles are are stored at `~/.dotfiles`; if not, alter the `DOTFILES_DIR` environment variable prior to installation
+# Installation assumes your dotfiles are stored at `~/.dotfiles`; if not, alter the `DOTFILES_DIR` variable in both `src/install.sh` and `src/dots.sh` prior to installation
 $HOME/.dotfiles/dots/src/install.sh
 ```
 
@@ -132,15 +132,15 @@ dots_config_down() {
 # Instructions run when installing/updating Dotfiles
 dots_config_up() {
     # Specifying a hostname is completely optional, but an effective way to ensure
-    # computer-specific Dotfiles are installed properly. One config file can setup
+    # computer-specific Dotfiles are installed properly. One config file can set up
     # multiple computers depending on their HOSTNAME
-    if [[ "$HOSTNAME" == "mbp-justin" ]] ; then
+    if [ "$HOSTNAME" = "mbp-justin" ]; then
         ln -sfn "$DOTFILES_DIR"/src/personal/home/.gitconfig "$HOME"/.gitconfig
         echo ". $DOTFILES_DIR/src/personal/home/.zshrc" >> "$HOME"/.zshrc
         # Your list can be as long as you'd like
     fi
 
-    if [[ "$HOSTNAME" == "mbp-justin-work" ]] ; then
+    if [ "$HOSTNAME" = "mbp-justin-work" ]; then
         ln -sfn "$DOTFILES_DIR"/src/work/home/.gitconfig "$HOME"/.gitconfig
         echo ". $DOTFILES_DIR/src/work/home/.zshrc" >> "$HOME"/.zshrc
         # Your list can be as long as you'd like
@@ -149,12 +149,12 @@ dots_config_up() {
 
 # Instructions run when cleaning Dotfiles
 dots_config_down() {
-    if [[ "$HOSTNAME" == "mbp-justin" ]] ; then
+    if [ "$HOSTNAME" = "mbp-justin" ]; then
         rm -i "$HOME"/.gitconfig
         # .zshrc taken care of by Dots
     fi
 
-    if [[ "$HOSTNAME" == "mbp-justin-work" ]] ; then
+    if [ "$HOSTNAME" = "mbp-justin-work" ]; then
         rm -i "$HOME"/.gitconfig
         # .zshrc taken care of by Dots
     fi
