@@ -8,7 +8,7 @@ DOTFILES_DIR="$HOME/.dotfiles" # Cannot be `~/.dots` as we will use this for int
 DOTS_CONFIG_FILE="$DOTFILES_DIR/dots-config.sh"
 
 # Dots required variables (DO NOT EDIT)
-DOTS_VERSION="v3.0.0"
+DOTS_VERSION="v3.0.1"
 HOSTNAME="$(hostname)" # Required for macOS as it's not set automatically like it is on Linux
 DOTS_HOME_DIR="$HOME/.dots"
 DOTS_DIR="$DOTFILES_DIR/dots/src"
@@ -58,7 +58,6 @@ _dots_get_dotfiles_status() {
     if _dots_check_dotfiles_dir; then
         dots_status
     else
-        echo "Dotfiles directory does not exist."
         return 1
     fi
 }
@@ -112,8 +111,12 @@ _dots_log_install_step() {
     # The `dots_config_up` command is sourced from "$DOTS_CONFIG_FILE":
     {
         set -x
-        dots_config_up
-        set +x
+        if dots_config_up; then
+            set +x
+        else
+            set +x
+            false
+        fi
     } 2>"$DOTS_HOME_DIR/install.log"
 }
 
@@ -122,8 +125,12 @@ _dots_log_clean_step() {
     # The `dots_config_down` command is sourced from "$DOTS_CONFIG_FILE":
     {
         set -x
-        dots_config_down
-        set +x
+        if dots_config_down; then
+            set +x
+        else
+            set +x
+            false
+        fi
     } 2>"$DOTS_HOME_DIR/clean.log"
 }
 

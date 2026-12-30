@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v3.0.1 (2026-12-29)
+
+- Fixes `dots_install` and `dots_clean` reporting success when `dots_config_up` or `dots_config_down` fails
+- Removes the duplicate error message printed on shell start when the dotfiles directory doesn't exist
+- Fixes README typos and corrects the instructions for using a custom dotfiles directory
+
 ## v3.0.0 (2026-11-02)
 
 - **BREAKING:** Drops support for `dash` and `ksh` shells. Supported shells are now `zsh`, `bash`, and `sh`
